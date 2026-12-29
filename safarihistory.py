@@ -17,7 +17,7 @@ if len(sys.argv) < 4:
     # Example: python3 safarihistory.py 2026-12-05 14:00:00 10
     sys.exit(1)
 
-conn = sqlite3.connect(str(Path.home()) + "/Library/Safari/History.db")
+conn = sqlite3.connect("file:" + str(Path.home()) + "/Library/Safari/History.db?mode=ro", uri=True)
 
 cur = conn.cursor()
 
