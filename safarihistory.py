@@ -1,8 +1,12 @@
 import sqlite3
 import sys
 
-if len(sys.argv) < 3:
-    print("Usage: python3 safarihistory.py <date> <time>")
+###
+### Script to fetch n sites visited in Safari after given date and time
+###
+
+if len(sys.argv) < 4:
+    print("Usage: python3 safarihistory.py <date> <time> <num>")
     sys.exit(1)
 
 conn = sqlite3.connect("/Users/katrinahayes/Library/Safari/History.db")
@@ -11,6 +15,7 @@ cur = conn.cursor()
 
 date = sys.argv[1]
 time = sys.argv[2]
+num = sys.argv[3]
 
 query = """
     SELECT 
@@ -19,10 +24,10 @@ query = """
     FROM history_visits
     WHERE visit_date >= ?
     ORDER BY visit_time ASC
-    LIMIT 20;
+    LIMIT ?;
     """
 
-cur.execute(query, ("2026-12-28 00:00:00",))
+cur.execute(query, (date + " " +  time, num))
 
 for visit_date, title in cur.fetchall():
-    print(visit_date + " " + title)
+    print(visit_date + " " + str(title))
