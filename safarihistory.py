@@ -1,5 +1,6 @@
 import sqlite3
 import sys
+from pathlib import Path
 
 ###
 ### Script to fetch n sites visited in Safari after given date and time
@@ -16,7 +17,7 @@ if len(sys.argv) < 4:
     # Example: python3 safarihistory.py 2026-12-05 14:00:00 10
     sys.exit(1)
 
-conn = sqlite3.connect("/Users/katrinahayes/Library/Safari/History.db")
+conn = sqlite3.connect(str(Path.home()) + "/Library/Safari/History.db")
 
 cur = conn.cursor()
 
