@@ -29,7 +29,10 @@ try:
 except ValueError:
     sys.exit("Date must be YYYY-MM-DD, time HH:MM:SS, and num a whole number")
 
-conn = sqlite3.connect("file:" + str(Path.home()) + "/Library/Safari/History.db?mode=ro", uri=True)
+try:
+    conn = sqlite3.connect("file:" + str(Path.home()) + "/Library/Safari/History.db?mode=ro", uri=True)
+except sqlite3.OperationalError:
+    sys.exit("\nDatabase connection failed\nCheck that your Terminal has Full Disk Access\n")
 
 cur = conn.cursor()
 
